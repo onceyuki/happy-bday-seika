@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 💙</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #dff6ff, #b8e8fc, #93c5fd);
+      color: #123;
+      overflow-x: hidden;
+    }
+
+    /* Floating blobs */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      z-index: -1;
+      opacity: 0.5;
+      animation: float 12s infinite ease-in-out;
+    }
+
+    .blob1 {
+      width: 300px;
+      height: 300px;
+      background: #8ed1fc;
+      top: -80px;
+      left: -80px;
+    }
+
+    .blob2 {
+      width: 250px;
+      height: 250px;
+      background: #60a5fa;
+      bottom: -50px;
+      right: -50px;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(30px);
+      }
+    }
+
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    .hero-card {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 50px 35px;
+      border-radius: 30px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+      max-width: 700px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 4rem;
+      color: #0f4c81;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: #1e3a5f;
+      margin-bottom: 25px;
+    }
+
+    .dorky {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.5rem;
+      color: #0d4b7a;
+      margin-top: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #3b82f6, #60a5fa);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      box-shadow: 0 10px 20px rgba(59,130,246,0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    section {
+      padding: 100px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 60px;
+      color: #0f4c81;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 25px;
+      transition: 0.4s ease;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05) rotate(1deg);
+    }
+
+    /* Letter */
+    .letter {
+      background: rgba(255,255,255,0.35);
+      backdrop-filter: blur(15px);
+      border-radius: 30px;
+      padding: 50px;
+      line-height: 1.9;
+      font-size: 1.1rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      position: relative;
+    }
+
+    .letter::before {
+      content: "💌";
+      position: absolute;
+      top: -20px;
+      left: 30px;
+      font-size: 3rem;
+    }
+
+    /* Like Cards */
+    .likes-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .like-card {
+      background: rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 30px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .like-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .like-card h3 {
+      margin-bottom: 15px;
+      color: #0f4c81;
+    }
+
+    .emoji {
+      font-size: 2rem;
+      margin-bottom: 15px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      color: #0d4b7a;
+      font-size: 1rem;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: rise 6s linear infinite;
+      opacity: 0;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    @media(max-width: 768px) {
+      h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero-card {
+        padding: 35px 25px;
+      }
+
+      .letter {
+        padding: 35px 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+
+  <!-- HERO -->
+  <header>
+    <div class="hero-card">
+      <h1>Happy Birthday Seika! 💙</h1>
+      <p class="subtitle">
+        To the cutest dorky medtech girl in the universe ✨
+      </p>
+
+      <p class="dorky">
+        "Scientifically proven to be 100% adorable."
+      </p>
+      
+      <a href="#gallery" class="btn">Open Your Birthday Surprise! (warning! spam pictures ahead)</a>
+    </div>
+  </header>
+  
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title">📸 My Prettiest</h2>
+    
+    <div class="gallery">
+      <!-- Replace these with your own images -->
+      <img src="images/pretty/PXL_20250730_083517681.jpg" alt="Memory">
+      <img src="images/pretty/PXL_20251210_031125364.jpg" alt="Memory">
+      <img src="images/pretty/PXL_20251221_040531284.jpg" alt="Memory">
+      <img src="images/pretty/PXL_20260320_071449353.jpg" alt="Memory">
+    </div>
+  </section>
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title">📸 My OFW</h2>
+    
+    <div class="gallery">
+      <!-- Replace these with your own images -->
+      <img src="images/ofw/PXL_20251123_051942098.jpg" alt="Memory">
+      <img src="images/ofw/PXL_20251125_034457157.jpg" alt="Memory">
+      <img src="images/ofw/PXL_20251125_104019166.jpg" alt="Memory">
+      <img src="images/ofw/PXL_20260203_172936029.jpg" alt="Memory">
+    </div>
+  </section>
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title">📸 My Antukin</h2>
+    
+    <div class="gallery">
+      <!-- Replace these with your own images -->
+      <img src="images/antukin/PXL_20260120_163453769.jpg" alt="Memory">
+      <img src="images/antukin/PXL_20260311_152120118.jpg" alt="Memory">
+      <img src="images/antukin/PXL_20260328_062055350.jpg" alt="Memory">
+    </div>
+  </section>
+  <section id="gallery">
+    <h2 class="section-title">📸 My Pogi</h2>
+    
+    <div class="gallery">
+      <!-- Replace these with your own images -->
+      <img src="images/pogi/PXL_20250910_195550610.jpg" alt="Memory">
+      <img src="images/pogi/PXL_20251119_150726081.jpg" alt="Memory">
+      <img src="images/pogi/PXL_20251125_034451178.jpg" alt="Memory">
+      <img src="images/pogi/PXL_20251210_000332423.jpg" alt="Memory">
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title">📸 My Seika</h2>
+
+    <div class="gallery">
+      <!-- Replace these with your own images -->
+      <img src="images/lovable/PXL_20250921_085554665.jpg" alt="Memory">
+      <img src="images/dorky/PXL_20250802_132755710.jpg" alt="Memory">
+      <img src="images/dorky/PXL_20251221_042632805.jpg" alt="Memory">
+      <img src="images/lovable/PXL_20250814_105607495.jpg" alt="Memory">
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter">
+    <h2 class="section-title">💌 Message For You</h2>
+
+    <div class="letter">
+      <p>
+        Happy Birthday, my love 💙
+      </p>
+
+      <br>
+
+      <p>
+        I'm wishing you a happy happy birthday to the most unique person I’ve ever met.
+        I just want you to know how much joy you bring into my life.
+        From being the most dorkiest, nerdiest and funniest to the most lovable, kind, and softhearted person.
+      </p>
+
+      <br>
+
+      <p> I really hope this year becomes your happiest and most fulfilling one yet.
+        
+        A year full of growth, wins, peace of mind, and all the good things you truly deserve. No matter what challenges come our way, for sure we’ll learn from them together. </p> 
+      
+      <br> 
+      
+      <p> Thank you for being my safe place, my comfort person, my kaaway, and the one na laging may hawak ng aking parking ticket. Sana di ka magsawa sakin.</p> 
+      
+      <br> 
+      
+      <p> I hope today is filled with good food, calm moments, and a PRX win. </p> 
+      
+      <br>
+
+      <p>
+        I love you endlessly. Legit Promise mwah!💙
+      </p>
+    </div>
+  </section>
+
+  <!-- THINGS I LIKE -->
+
+  <footer>
+    Made with love for the best birthday girl ever 💙
+  </footer>
+
+  <script>
+    // Floating hearts effect
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+
+      heart.innerHTML = ['💙','✨','🫶','🩵','⭐'][Math.floor(Math.random()*5)];
+
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.bottom = '-20px';
+      heart.style.fontSize = (Math.random() * 20 + 18) + 'px';
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 500);
+
+    // Gallery click zoom
+    const images = document.querySelectorAll('.gallery img');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        img.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
